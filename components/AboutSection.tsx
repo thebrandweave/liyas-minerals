@@ -1,6 +1,8 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
+import { withBasePath } from "@/lib/basePath";
 
 export default function AboutSection() {
   return (
@@ -28,32 +30,32 @@ export default function AboutSection() {
   Liyas Minerals strives to deliver refreshing experiences through
   every bottle.
 </p>
-          <a
+          <Link
             href="/about"
             className="a-btn a-btn--red e-reveal e-reveal--circle text-[#024A10]! mt-4 md:mt-[30px]"
           >
             About
-          </a>
+          </Link>
         </div>
 
         {/* Right 3-Bottle Fan-Out Composition */}
         <div className="m-products--rotated e-reveal w-full lg:w-[calc(54%-60px)] z-[2] -mb-[70px]">
           <img
-            src="/images/hero-slider/mockup-lime.png"
+            src={withBasePath("/images/hero-slider/mockup-lime.png")}
             alt="Liyas Minerals Product"
             className="a-img"
             loading="lazy"
             decoding="async"
           />
           <img
-            src="/images/hero-slider/ginger-mockup.png"
+            src={withBasePath("/images/hero-slider/ginger-mockup.png")}
             alt="Liyas Minerals Product"
             className="a-img"
             loading="lazy"
             decoding="async"
           />
           <img
-            src="/images/hero-slider/mockup-mint-lime.png"
+            src={withBasePath("/images/hero-slider/mockup-mint-lime.png")}
             alt="Liyas Minerals Product"
             className="a-img"
             loading="lazy"

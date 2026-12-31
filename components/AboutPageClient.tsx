@@ -10,6 +10,7 @@ import Header from "./Header";
 import Footer from "./Footer";
 import ContactDrawer from "./ContactDrawer";
 import { ProductsBottomWaveSvg, ProductsTopWaveSvg } from "./BrandIcons";
+import { withBasePath } from "@/lib/basePath";
 
 interface PillarItem {
   title: string;
@@ -101,9 +102,9 @@ const TIMELINE_MILESTONES: TimelineMilestone[] = [
     description:
       "Began production of non-alcoholic carbonated beverages in the plastic bottle production line.",
     images: [
-      "/images/about/timeline-1-2.webp",
-      "/images/about/timeline-16-2.webp",
-      "/images/about/timeline-24-2.webp",
+      withBasePath("/images/about/timeline-1-2.webp"),
+      withBasePath("/images/about/timeline-16-2.webp"),
+      withBasePath("/images/about/timeline-24-2.webp"),
     ],
   },
   {
@@ -112,9 +113,9 @@ const TIMELINE_MILESTONES: TimelineMilestone[] = [
     description:
       "Expanded bottling capabilities alongside our non-alcoholic beverage production lines.",
     images: [
-      "/images/about/timeline-16-2.webp",
-      "/images/about/timeline-20-2.webp",
-      "/images/about/timeline-23-1.webp",
+      withBasePath("/images/about/timeline-16-2.webp"),
+      withBasePath("/images/about/timeline-20-2.webp"),
+      withBasePath("/images/about/timeline-23-1.webp"),
     ],
   },
   {
@@ -123,9 +124,9 @@ const TIMELINE_MILESTONES: TimelineMilestone[] = [
     description:
       "Licensed to produce iconic international refreshment brands across the region.",
     images: [
-      "/images/about/timeline-14-1.webp",
-      "/images/about/timeline-15-1.webp",
-      "/images/about/timeline-20-1-1.webp",
+      withBasePath("/images/about/timeline-14-1.webp"),
+      withBasePath("/images/about/timeline-15-1.webp"),
+      withBasePath("/images/about/timeline-20-1-1.webp"),
     ],
   },
   {
@@ -133,9 +134,9 @@ const TIMELINE_MILESTONES: TimelineMilestone[] = [
     title: "Launch of Red Rain",
     description: "Introduced a clean-tasting energy drink crafted for active lifestyles.",
     images: [
-      "/images/about/timeline-11-1.webp",
-      "/images/about/timeline-12-1.webp",
-      "/images/about/timeline-13-1.webp",
+      withBasePath("/images/about/timeline-11-1.webp"),
+      withBasePath("/images/about/timeline-12-1.webp"),
+      withBasePath("/images/about/timeline-13-1.webp"),
     ],
   },
   {
@@ -143,9 +144,9 @@ const TIMELINE_MILESTONES: TimelineMilestone[] = [
     title: "Launch of new flavors",
     description: "Orange, Tropic, Bitter Lemon, Lemon Lime, and Exotic.",
     images: [
-      "/images/about/timeline-1-2.webp",
-      "/images/about/timeline-3-2.webp",
-      "/images/about/timeline-8-1.webp",
+      withBasePath("/images/about/timeline-1-2.webp"),
+      withBasePath("/images/about/timeline-3-2.webp"),
+      withBasePath("/images/about/timeline-8-1.webp"),
     ],
   },
   {
@@ -154,9 +155,9 @@ const TIMELINE_MILESTONES: TimelineMilestone[] = [
     description: "Frostea — Iced tea beverage with peach flavor.",
     extraLines: ["Lemon-flavored refreshing mineral water."],
     images: [
-      "/images/about/timeline-4-1.webp",
-      "/images/about/timeline-6-1.webp",
-      "/images/about/timeline-7-1.webp",
+      withBasePath("/images/about/timeline-4-1.webp"),
+      withBasePath("/images/about/timeline-6-1.webp"),
+      withBasePath("/images/about/timeline-7-1.webp"),
     ],
   },
   {
@@ -166,9 +167,9 @@ const TIMELINE_MILESTONES: TimelineMilestone[] = [
       "No Sugar, Mango Melon, and Tonic sugar-free beverages with new flavors in CAN and PET.",
     extraLines: ["Celebrating 20 years of beverage craftsmanship and regional leadership."],
     images: [
-      "/images/about/timeline-17-1.webp",
-      "/images/about/timeline-18-1.webp",
-      "/images/about/timeline-19-1.webp",
+      withBasePath("/images/about/timeline-17-1.webp"),
+      withBasePath("/images/about/timeline-18-1.webp"),
+      withBasePath("/images/about/timeline-19-1.webp"),
     ],
   },
   {
@@ -178,9 +179,9 @@ const TIMELINE_MILESTONES: TimelineMilestone[] = [
       "New natural flavours including Forest Fruits, Elderberry, Lemon Peach, Natural Lime, Ginger, and MintLime.",
     extraLines: ["Expanded export lineup crafted for international markets."],
     images: [
-      "/images/about/timeline-3-2.webp",
-      "/images/about/timeline-21-1.webp",
-      "/images/about/timeline-24-1-1.webp",
+      withBasePath("/images/about/timeline-3-2.webp"),
+      withBasePath("/images/about/timeline-21-1.webp"),
+      withBasePath("/images/about/timeline-24-1-1.webp"),
     ],
   },
 ];
@@ -202,12 +203,12 @@ function HandDrawnOvalSvg() {
 }
 
 const IMPACT_BOTTLES = [
-  "/images/hero-slider/water2.png",
-  "/images/hero-slider/mockup-lime.png",
-  "/images/hero-slider/mockup-mint-lime.png",
-  "/images/hero-slider/ginger-mockup.png",
-  "/images/hero-slider/water2.png",
-  "/images/hero-slider/mockup-mint-lime.png",
+  withBasePath("/images/hero-slider/water2.png"),
+  withBasePath("/images/hero-slider/mockup-lime.png"),
+  withBasePath("/images/hero-slider/mockup-mint-lime.png"),
+  withBasePath("/images/hero-slider/ginger-mockup.png"),
+  withBasePath("/images/hero-slider/water2.png"),
+  withBasePath("/images/hero-slider/mockup-mint-lime.png"),
 ];
 
 const IMPACT_ALL: ImpactItem[] = [...IMPACT_TOP, ...IMPACT_BOTTOM];
@@ -517,7 +518,7 @@ export default function AboutPageClient() {
             <div className="grid grid-cols-3 w-full h-full">
               <div className="relative w-full h-full  bg-[#EBFFB3]/50 overflow-hidden">
                 <img
-                  src="/images/hero-slider/mockup-lime.png"
+                  src={withBasePath("/images/hero-slider/mockup-lime.png")}
                   alt="Liyas Natural Ginger"
                   className="h-full w-full object-cover object-center pointer-events-none select-none"
                   loading="lazy"
@@ -526,7 +527,7 @@ export default function AboutPageClient() {
               </div>
               <div className="relative w-full h-full flex   bg-[#F2C44D]/25 ">
                 <img
-                  src="/images/hero-slider/ginger-mockup.png"
+                  src={withBasePath("/images/hero-slider/ginger-mockup.png")}
                   alt="Liyas Natural Lime"
                   className="h-full w-full object-cover object-center pointer-events-none select-none "
                   loading="lazy"
@@ -535,7 +536,7 @@ export default function AboutPageClient() {
               </div>
               <div className="relative w-full h-full flex items-center justify-center bg-[#C8FF3B]/30 overflow-hidden">
                 <img
-                  src="/images/hero-slider/mockup-mint-lime.png"
+                  src={withBasePath("/images/hero-slider/mockup-mint-lime.png")}
                   alt="Liyas MintLime"
                   className="h-full w-full object-cover object-center pointer-events-none select-none drop-shadow-[0_18px_24px_rgba(0,14,71,0.18)]"
                   loading="lazy"

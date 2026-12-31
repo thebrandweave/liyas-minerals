@@ -2,6 +2,7 @@
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import gsap from "gsap";
+import { withBasePath } from "@/lib/basePath";
 
 interface FlavourCard {
   id: "ginger" | "lime" | "mintlime";
@@ -29,14 +30,14 @@ const FLAVOUR_CARDS: FlavourCard[] = [
     titleMain: "GINGER",
     titleMainColor: "#9B5A1A",
     accentColor: "#B07D3A",
-    bottle: "/images/hero-slider/ginger-mockup.png",
+    bottle: withBasePath("/images/hero-slider/ginger-mockup.png"),
     bottleAlt: "Liyas Natural Ginger bottle",
     flavour: "Zesty & Energizing Ginger",
     ingredients:
       "Fresh Ginger Root Extract, Pure Water, Natural Lemon Juice, Vitamin C, Organic Cane Sugar, Natural Spices.",
     icons: [
-      { type: "image", src: "/images/hero-slider/ginger1.png", alt: "Fresh ginger root" },
-      { type: "image", src: "/images/hero-slider/lemon3.png", alt: "Natural lemon" },
+      { type: "image", src: withBasePath("/images/hero-slider/ginger1.png"), alt: "Fresh ginger root" },
+      { type: "image", src: withBasePath("/images/hero-slider/lemon3.png"), alt: "Natural lemon" },
       { type: "vitaminC", alt: "Vitamin C" },
     ],
   },
@@ -47,13 +48,13 @@ const FLAVOUR_CARDS: FlavourCard[] = [
     titleMain: "LIME",
     titleMainColor: "#C8DB26",
     accentColor: "#2C7A26",
-    bottle: "/images/hero-slider/mockup-lime.png",
+    bottle: withBasePath("/images/hero-slider/mockup-lime.png"),
     bottleAlt: "Liyas Natural Lime bottle",
     flavour: "Crisp & Tangy Lime",
     ingredients:
       "Fresh Lime Juice, Pure Spring Water, Natural Citrus Extract, Vitamin C, Light Cane Sugar, Natural Lime Oils.",
     icons: [
-      { type: "image", src: "/images/hero-slider/lime.png", alt: "Fresh lime" },
+      { type: "image", src: withBasePath("/images/hero-slider/lime.png"), alt: "Fresh lime" },
       { type: "vitaminC", alt: "Vitamin C" },
       { type: "waterDrop", alt: "Pure spring water" },
     ],
@@ -63,13 +64,13 @@ const FLAVOUR_CARDS: FlavourCard[] = [
     titleMain: "MINTLIME",
     titleMainColor: "#175923",
     accentColor: "#175923",
-    bottle: "/images/hero-slider/mockup-mint-lime.png",
+    bottle: withBasePath("/images/hero-slider/mockup-mint-lime.png"),
     bottleAlt: "Liyas MintLime bottle",
     flavour: "Refreshing Mint & Zesty Lime Blend",
     ingredients:
       "Natural Lime Juice, Fresh Mint Leaves Extract, Pure Spring Water, Vitamin C, Organic Sugar, Natural Herbal Blend.",
     icons: [
-      { type: "image", src: "/images/hero-slider/mintlime2.png", alt: "Fresh mint and lime" },
+      { type: "image", src: withBasePath("/images/hero-slider/mintlime2.png"), alt: "Fresh mint and lime" },
       { type: "vitaminC", alt: "Vitamin C" },
     ],
   },

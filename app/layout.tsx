@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withBasePath } from "@/lib/basePath";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -7,10 +8,10 @@ export const metadata: Metadata = {
     "Discover the taste of innovation with Liyas Minerals Kosovo’s leading soft drink producer. We deliver bold flavors that refresh generations",
   icons: {
     icon: [
-      { url: "/images/favicon-32x32.png", sizes: "32x32", type: "image/png" },
-      { url: "/images/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+      { url: withBasePath("/images/favicon-32x32.png"), sizes: "32x32", type: "image/png" },
+      { url: withBasePath("/images/favicon-16x16.png"), sizes: "16x16", type: "image/png" },
     ],
-    apple: "/images/apple-touch-icon.png",
+    apple: withBasePath("/images/apple-touch-icon.png"),
   },
 };
 

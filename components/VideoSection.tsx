@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useRef, useState } from "react";
+import { withBasePath } from "@/lib/basePath";
 
 export default function VideoSection() {
   const videoRef = useRef<HTMLVideoElement | null>(null);
@@ -26,14 +27,14 @@ export default function VideoSection() {
     >
       <video
         ref={videoRef}
-        poster="/images/video-banner.webp"
+        poster={withBasePath("/images/video-banner.webp")}
         preload="none"
         width={1920}
         height={1080}
         onEnded={() => setIsPlaying(false)}
         className="block w-full h-full min-h-[260px] object-cover"
       >
-        <source src="/media/homepage-video.mp4" type="video/mp4" />
+        <source src={withBasePath("/media/homepage-video.mp4")} type="video/mp4" />
         Your browser does not support the video tag.
       </video>
 

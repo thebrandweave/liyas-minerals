@@ -1,8 +1,10 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import Link from "next/link";
 import { RoyalLogoSvg } from "./BrandIcons";
 import { MENU_PRODUCTS } from "@/data/siteData";
+import { withBasePath } from "@/lib/basePath";
 
 interface HeaderProps {
   menuOpen: boolean;
@@ -43,11 +45,11 @@ export default function Header({
       if (target) {
         target.scrollIntoView({ behavior: "smooth" });
       } else {
-        window.location.href = `/${href}`;
+        window.location.href = withBasePath(`/${href}`);
       }
       return;
     }
-    window.location.href = href;
+    window.location.href = withBasePath(href);
   };
 
   const handleSearch = (e: React.FormEvent) => {
@@ -69,13 +71,13 @@ export default function Header({
             className="a-icon-menubar icon-menu text-[20px] md:text-[30px] text-[#000E47] hover:text-[#3CC5DA] hover:scale-110 transition-all duration-300 cursor-pointer bg-transparent"
           />
 
-          <a
+          <Link
             href="/"
             className="a-logo relative inline-block transition-transform duration-300 hover:scale-105"
             aria-label="Home"
           >
             <RoyalLogoSvg />
-          </a>
+          </Link>
 
           <button
             type="button"
@@ -133,7 +135,7 @@ export default function Header({
           </li>
           <li className="transition-all duration-400">
             <a
-              href="/about"
+              href={withBasePath("/about")}
               onClick={(e) => {
                 e.preventDefault();
                 handleNavClick("/about");
@@ -146,7 +148,7 @@ export default function Header({
           <li className={`transition-all duration-400 ${subMenuOpen ? "active" : ""}`}>
             <div className="inline-flex items-center gap-2">
               <a
-                href="/products"
+                href={withBasePath("/products")}
                 onClick={(e) => {
                   e.preventDefault();
                   handleNavClick("/products");
@@ -183,7 +185,7 @@ export default function Header({
                     className="transition-all duration-400 max-lg:border max-lg:border-[#E9E7DC] max-lg:bg-[#000E47]/5 max-lg:flex max-lg:flex-col max-lg:justify-center  max-lg:p-3"
                   >
                     <a
-                      href={item.href}
+                      href={withBasePath(item.href)}
                       onClick={(e) => {
                         e.preventDefault();
                         handleNavClick(item.href);

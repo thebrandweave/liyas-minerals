@@ -1,11 +1,12 @@
 "use client";
 
 import React from "react";
+import { withBasePath } from "@/lib/basePath";
 
 export function RoyalLogoSvg({ className = "w-[68px] md:w-[96px] h-auto lg:ml-[20px]" }: { className?: string }) {
   return (
     <img
-      src="/images/liyas-logo.png"
+      src={withBasePath("/images/liyas-logo.png")}
       alt="Liyas Minerals"
       width={650}
       height={575}
@@ -29,7 +30,7 @@ export function HeroCrestSvg({ className = "" }: { className?: string }) {
       <circle cx="83.7353" cy="83.736" r="71.4838" stroke="#000E47" strokeWidth="3.94049" />
       <circle cx="83.7358" cy="83.7358" r="83.2433" stroke="#000E47" strokeWidth="0.985122" />
       <image
-        href="/images/liyas-logo.png"
+        href={withBasePath("/images/liyas-logo.png")}
         x="40"
         y="44"
         width="88"

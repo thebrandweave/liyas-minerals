@@ -1,9 +1,11 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
+import Link from "next/link";
 import Swiper from "swiper";
 import { Navigation, Pagination } from "swiper/modules";
 import { PRODUCT_SLIDES } from "@/data/siteData";
+import { withBasePath } from "@/lib/basePath";
 import { ProductsBottomWaveSvg, ProductsTopWaveSvg } from "./BrandIcons";
 
 export default function ProductsSection() {
@@ -125,7 +127,7 @@ export default function ProductsSection() {
                 }`}
               >
                 <img
-                  src="/images/arrow.svg"
+                  src={withBasePath("/images/arrow.svg")}
                   alt=""
                   aria-hidden="true"
                   className="hidden lg:block mb-4 ml-5 e-reveal e-reveal--opacity"
@@ -145,12 +147,12 @@ export default function ProductsSection() {
                     product.name
                   )}
                 </p>
-                <a
+                <Link
                   href={product.href}
                   className="a-btn a-btn--white lg:mb-[90px]"
                 >
                   View Product
-                </a>
+                </Link>
               </div>
             </div>
           ))}

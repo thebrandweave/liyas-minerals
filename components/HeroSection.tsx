@@ -2,6 +2,7 @@
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import gsap from "gsap";
+import { withBasePath } from "@/lib/basePath";
 
 interface HeroSlide {
   id: string;
@@ -26,9 +27,9 @@ const HERO_SLIDES: HeroSlide[] = [
     tabLabel: "water",
     leftBg: "#3CC5DA",
     rightBg: "#DFE7EB",
-    bottle: "/images/hero-slider/water2.png",
-    can: "/images/hero-slider/drop.png",
-    fruit: "/images/hero-slider/drop1.png",
+    bottle: withBasePath("/images/hero-slider/water2.png"),
+    can: withBasePath("/images/hero-slider/drop.png"),
+    fruit: withBasePath("/images/hero-slider/drop1.png"),
     fruitHeightClass: "h-[210px] sm:h-[260px] lg:h-[550px] lg:mr-[20px]",
   },
   {
@@ -39,9 +40,9 @@ const HERO_SLIDES: HeroSlide[] = [
     tabLabel: "Ginger",
     leftBg: "#F2C44D",
     rightBg: "#07521A",
-    bottle: "/images/hero-slider/ginger-mockup.png",
-    can: "/images/hero-slider/ginger1.png",
-    fruit: "/images/hero-slider/ginger3.png",
+    bottle: withBasePath("/images/hero-slider/ginger-mockup.png"),
+    can: withBasePath("/images/hero-slider/ginger1.png"),
+    fruit: withBasePath("/images/hero-slider/ginger3.png"),
     fruitHeightClass: "h-[210px] sm:h-[260px] lg:h-[300px]",
   },
   {
@@ -52,9 +53,9 @@ const HERO_SLIDES: HeroSlide[] = [
     tabLabel: "Lime",
     leftBg: "#ffff6b",
     rightBg: "#ffffc2",
-    bottle: "/images/hero-slider/mockup-lime.png",
-    can: "/images/hero-slider/lemon7.png",
-    fruit: "/images/hero-slider/lemon3.png",
+    bottle: withBasePath("/images/hero-slider/mockup-lime.png"),
+    can: withBasePath("/images/hero-slider/lemon7.png"),
+    fruit: withBasePath("/images/hero-slider/lemon3.png"),
     fruitHeightClass: "h-[240px] sm:h-[300px] lg:h-[350px]",
   },
   {
@@ -65,9 +66,9 @@ const HERO_SLIDES: HeroSlide[] = [
     tabLabel: "MintLime",
     leftBg: "#c8ff3b",
     rightBg: "#ebffb3",
-    bottle: "/images/hero-slider/mockup-mint-lime.png",
-    can: "/images/hero-slider/mintlime4.png",
-    fruit: "/images/hero-slider/lime.png",
+    bottle: withBasePath("/images/hero-slider/mockup-mint-lime.png"),
+    can: withBasePath("/images/hero-slider/mintlime4.png"),
+    fruit: withBasePath("/images/hero-slider/lime.png"),
     fruitHeightClass: "h-[210px] sm:h-[260px] lg:h-[300px]",
   },
 ];
@@ -380,14 +381,14 @@ export default function HeroSection() {
 
             {/* 2. Corner Monstera Palm Leaves */}
             <img
-              src="/images/hero-slider/palm-top.png"
+              src={withBasePath("/images/hero-slider/palm-top.png")}
               alt=""
               aria-hidden="true"
               decoding="async"
               className="hero-palm-top absolute top-0 left-0 w-[34vw] lg:w-[25vw] max-w-[380px] h-auto z-[4] pointer-events-none drop-shadow-[0_14px_24px_rgba(0,0,0,0.16)] will-change-transform"
             />
             <img
-              src="/images/hero-slider/palm-down.png"
+              src={withBasePath("/images/hero-slider/palm-down.png")}
               alt=""
               aria-hidden="true"
               decoding="async"

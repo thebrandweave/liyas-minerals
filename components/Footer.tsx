@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { RoyalLogoSvg } from "./BrandIcons";
 
 interface FooterProps {
@@ -43,20 +44,29 @@ export default function Footer({ onOpenContact }: FooterProps) {
                     style={{ transitionDelay: `${idx * 0.1}s` }}
                     className="font-veneer text-[51px] md:text-[64px] lg:text-[80px] leading-[1.08] tracking-[-0.01em] text-[#024a10] lg:mb-[15px] last:mb-0 e-reveal e-reveal--word"
                   >
-                    <a
-                      href={link.href}
-                      data-text={link.label}
-                      aria-label={link.label}
-                      onClick={(e) => {
-                        if (link.isContact) {
+                    {link.isContact ? (
+                      <a
+                        href={link.href}
+                        data-text={link.label}
+                        aria-label={link.label}
+                        onClick={(e) => {
                           e.preventDefault();
                           onOpenContact();
-                        }
-                      }}
-                      className="footer-nav-link"
-                    >
-                      {link.label}
-                    </a>
+                        }}
+                        className="footer-nav-link"
+                      >
+                        {link.label}
+                      </a>
+                    ) : (
+                      <Link
+                        href={link.href}
+                        data-text={link.label}
+                        aria-label={link.label}
+                        className="footer-nav-link"
+                      >
+                        {link.label}
+                      </Link>
+                    )}
                   </li>
                 ))}
               </ul>

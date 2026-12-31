@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -9,19 +10,20 @@ import Swiper from "swiper";
 import { Navigation, Pagination } from "swiper/modules";
 
 import { getProductBySlug, PRODUCT_DETAILS } from "@/data/siteData";
+import { withBasePath } from "@/lib/basePath";
 import Header from "./Header";
 import Footer from "./Footer";
 import ContactDrawer from "./ContactDrawer";
 
 const GALLERY_IMAGES = [
-  "/images/hero-slider/ginger-mockup.png",
-  "/products-page/images/rc-cola-gallery-2-1.jpg",
-  "/products-page/images/rc-cola-gallery-3-1.jpg",
-  "/products-page/images/rc-cola-gallery-4-1.jpg",
-  "/products-page/images/rc-cola-gallery-5-1.jpg",
-  "/products-page/images/rc-cola-gallery-6-1.jpg",
-  "/products-page/images/rc-cola-gallery-7-1.jpg",
-  "/products-page/images/rc-cola-gallery-8.jpg",
+  withBasePath("/images/hero-slider/ginger-mockup.png"),
+  withBasePath("/products-page/images/rc-cola-gallery-2-1.jpg"),
+  withBasePath("/products-page/images/rc-cola-gallery-3-1.jpg"),
+  withBasePath("/products-page/images/rc-cola-gallery-4-1.jpg"),
+  withBasePath("/products-page/images/rc-cola-gallery-5-1.jpg"),
+  withBasePath("/products-page/images/rc-cola-gallery-6-1.jpg"),
+  withBasePath("/products-page/images/rc-cola-gallery-7-1.jpg"),
+  withBasePath("/products-page/images/rc-cola-gallery-8.jpg"),
 ];
 
 function ProductTopWaveSvg({ fill }: { fill: string }) {
@@ -589,7 +591,7 @@ export default function ProductsPageClient({ slug }: ProductsPageClientProps) {
           <div ref={otherSwiperRef} className="swiper px-[15px] md:px-[6%] max-w-[1440px] mx-auto">
             <div className="swiper-wrapper">
               {otherProducts.map((prod) => (
-                <a
+                <Link
                   key={prod.slug}
                   href={`/products/${prod.slug}`}
                   aria-label={prod.name}
@@ -603,7 +605,7 @@ export default function ProductsPageClient({ slug }: ProductsPageClientProps) {
                       loading="lazy"
                     />
                   </div>
-                </a>
+                </Link>
               ))}
             </div>
 
@@ -614,12 +616,12 @@ export default function ProductsPageClient({ slug }: ProductsPageClientProps) {
           </div>
 
           <div className="flex justify-center mt-12">
-            <a
+            <Link
               href="/#products"
               className="a-btn a-btn--red inline-flex items-center justify-center"
             >
               Return to Products
-            </a>
+            </Link>
           </div>
         </section>
 
