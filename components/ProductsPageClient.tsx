@@ -75,7 +75,8 @@ interface ProductsPageClientProps {
 
 export default function ProductsPageClient({ slug }: ProductsPageClientProps) {
   const product = getProductBySlug(slug);
-  const loopedSizes = [...product.sizes, ...product.sizes];
+  const hasMultipleSizes = product.sizes.length > 1;
+  const loopedSizes = hasMultipleSizes ? [...product.sizes, ...product.sizes] : product.sizes;
   const otherProducts = PRODUCT_DETAILS.filter((p) => p.slug !== product.slug);
 
   const [menuOpen, setMenuOpen] = useState(false);
@@ -114,7 +115,7 @@ export default function ProductsPageClient({ slug }: ProductsPageClientProps) {
     let sizesSwiper: Swiper | null = null;
     let otherSwiper: Swiper | null = null;
 
-    if (sizesSwiperRef.current) {
+    if (hasMultipleSizes && sizesSwiperRef.current) {
       sizesSwiper = new Swiper(sizesSwiperRef.current, {
         modules: [Navigation],
         loop: true,
@@ -157,7 +158,7 @@ export default function ProductsPageClient({ slug }: ProductsPageClientProps) {
       sizesSwiper?.destroy(true, true);
       otherSwiper?.destroy(true, true);
     };
-  }, [product.slug]);
+  }, [product.slug, hasMultipleSizes]);
 
   // Lenis + GSAP ScrollTrigger (including hero bottle scroll-glide & docking!)
   useEffect(() => {
@@ -475,23 +476,74 @@ export default function ProductsPageClient({ slug }: ProductsPageClientProps) {
               className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 h-[320px] sm:h-[370px] lg:h-[420px] w-[280px] sm:w-[320px] lg:w-[360px]"
             />
 
-            <div
-              ref={sizesSwiperRef}
-              className="swiper px-[15px]"
-              role="region"
-              aria-label={`${product.name} Bottle Sizes`}
-              aria-roledescription="carousel"
-            >
-              <div className="swiper-wrapper items-end">
-                {loopedSizes.map((item, idx) => (
+            {hasMultipleSizes ? (
+              <div
+                ref={sizesSwiperRef}
+                className="swiper px-[15px]"
+                role="region"
+                aria-label={`${product.name} Bottle Sizes`}
+                aria-roledescription="carousel"
+              >
+                <div className="swiper-wrapper items-end">
+                  {loopedSizes.map((item, idx) => (
+                    <div
+                      key={`${item.size}-${idx}`}
+                      className="swiper-slide flex flex-col items-center text-center"
+                      role="group"
+                      aria-label={`Slide ${idx + 1} of ${loopedSizes.length}`}
+                    >
+                      <div className="relative h-[320px] sm:h-[370px] lg:h-[420px] w-full flex items-center justify-center mb-5">
+                        {/* Cream circular backdrop behind each bottle (matching video) */}
+                        <div
+                          aria-hidden="true"
+                          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[230px] h-[230px] sm:w-[270px] sm:h-[270px] lg:w-[320px] lg:h-[320px] rounded-full bg-[#E9E7DC]"
+                        />
+                        <img
+                          src={item.image}
+                          alt={`${item.name} ${item.size} bottle`}
+                          className="relative z-[2] max-h-[95%] w-auto object-contain drop-shadow-[0_18px_28px_rgba(0,0,0,0.28)] transition-opacity duration-150"
+                          style={{
+                            opacity: idx === 0 && !bottleDocked ? 0 : 1,
+                          }}
+                          loading="lazy"
+                        />
+                      </div>
+                      <h3 className="font-veneer uppercase text-[32px] sm:text-[38px] lg:text-[44px] leading-[1.05] text-[#E9E7DC]">
+                        {item.name}
+                        <br />
+                        {item.size}
+                      </h3>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="m-navigation relative z-[4] flex justify-center items-center gap-[60px] md:gap-[80px] mt-10 lg:mt-14">
+                  <button
+                    ref={sizesPrevRef}
+                    type="button"
+                    aria-label="Previous Slide"
+                    className="icon-arrow-left text-[#E9E7DC] text-[24px] md:text-[34px] cursor-pointer bg-transparent hover:scale-125 transition-transform"
+                  />
+                  <button
+                    ref={sizesNextRef}
+                    type="button"
+                    aria-label="Next Slide"
+                    className="icon-arrow-right text-[#E9E7DC] text-[24px] md:text-[34px] cursor-pointer bg-transparent hover:scale-125 transition-transform"
+                  />
+                </div>
+              </div>
+            ) : (
+              <div
+                className="px-[15px] flex justify-center"
+                role="region"
+                aria-label={`${product.name} Bottle Size`}
+              >
+                {product.sizes.map((item) => (
                   <div
-                    key={`${item.size}-${idx}`}
-                    className="swiper-slide flex flex-col items-center text-center"
-                    role="group"
-                    aria-label={`Slide ${idx + 1} of ${loopedSizes.length}`}
+                    key={item.size}
+                    className="flex flex-col items-center text-center w-full max-w-[360px]"
                   >
                     <div className="relative h-[320px] sm:h-[370px] lg:h-[420px] w-full flex items-center justify-center mb-5">
-                      {/* Cream circular backdrop behind each bottle (matching video) */}
                       <div
                         aria-hidden="true"
                         className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[230px] h-[230px] sm:w-[270px] sm:h-[270px] lg:w-[320px] lg:h-[320px] rounded-full bg-[#E9E7DC]"
@@ -501,7 +553,7 @@ export default function ProductsPageClient({ slug }: ProductsPageClientProps) {
                         alt={`${item.name} ${item.size} bottle`}
                         className="relative z-[2] max-h-[95%] w-auto object-contain drop-shadow-[0_18px_28px_rgba(0,0,0,0.28)] transition-opacity duration-150"
                         style={{
-                          opacity: idx === 0 && !bottleDocked ? 0 : 1,
+                          opacity: !bottleDocked ? 0 : 1,
                         }}
                         loading="lazy"
                       />
@@ -514,22 +566,7 @@ export default function ProductsPageClient({ slug }: ProductsPageClientProps) {
                   </div>
                 ))}
               </div>
-
-              <div className="m-navigation relative z-[4] flex justify-center items-center gap-[60px] md:gap-[80px] mt-10 lg:mt-14">
-                <button
-                  ref={sizesPrevRef}
-                  type="button"
-                  aria-label="Previous Slide"
-                  className="icon-arrow-left text-[#E9E7DC] text-[24px] md:text-[34px] cursor-pointer bg-transparent hover:scale-125 transition-transform"
-                />
-                <button
-                  ref={sizesNextRef}
-                  type="button"
-                  aria-label="Next Slide"
-                  className="icon-arrow-right text-[#E9E7DC] text-[24px] md:text-[34px] cursor-pointer bg-transparent hover:scale-125 transition-transform"
-                />
-              </div>
-            </div>
+            )}
           </div>
 
           <ProductBottomWaveSvg fill={product.themeColor} />

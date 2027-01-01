@@ -109,10 +109,10 @@ export const PRODUCT_DETAILS: ProductDetailData[] = [
       { label: "Minerals / TDS", value: "Balanced" },
     ],
     sizes: [
-      { name: "Mineral Water", size: "0.33L", image: withBasePath("/images/hero-slider/water2.png") },
-      { name: "Mineral Water", size: "0.5L", image: withBasePath("/images/hero-slider/water2.png") },
-      { name: "Mineral Water", size: "1L", image: withBasePath("/images/hero-slider/water2.png") },
-      { name: "Mineral Water", size: "2L", image: withBasePath("/images/hero-slider/water2.png") },
+      { name: "Mineral Water", size: "250ml", image: withBasePath("/images/hero-slider/water2.png") },
+      { name: "Mineral Water", size: "500ml", image: withBasePath("/images/hero-slider/water2.png") },
+      { name: "Mineral Water", size: "1Ltr", image: withBasePath("/images/hero-slider/water2.png") },
+      { name: "Mineral Water", size: "2Ltr", image: withBasePath("/images/hero-slider/water2.png") },
     ],
     marquee: [
       { word: "Refreshment", color: "#3CC5DA", image: withBasePath("/images/hero-slider/water2.png") },
@@ -138,11 +138,7 @@ export const PRODUCT_DETAILS: ProductDetailData[] = [
       { label: "Vitamin C", value: "25mg" },
     ],
     sizes: [
-      { name: "Natural Ginger", size: "0.25L", image: withBasePath("/images/hero-slider/ginger-mockup.png") },
-      { name: "Natural Ginger", size: "0.33L", image: withBasePath("/images/hero-slider/ginger-mockup.png") },
-      { name: "Natural Ginger", size: "0.5L", image: withBasePath("/images/hero-slider/ginger-mockup.png") },
-      { name: "Natural Ginger", size: "1L", image: withBasePath("/images/hero-slider/ginger-mockup.png") },
-      { name: "Natural Ginger", size: "1.5L", image: withBasePath("/images/hero-slider/ginger-mockup.png") },
+      { name: "Natural Ginger", size: "250ml", image: withBasePath("/images/hero-slider/ginger-mockup.png") },
     ],
     marquee: [
       { word: "Energizing", color: "#9B5A1A", image: withBasePath("/images/hero-slider/ginger-mockup.png") },
@@ -168,11 +164,7 @@ export const PRODUCT_DETAILS: ProductDetailData[] = [
       { label: "Vitamin C", value: "30mg" },
     ],
     sizes: [
-      { name: "MintLime", size: "0.25L", image: withBasePath("/images/hero-slider/mockup-mint-lime.png") },
-      { name: "MintLime", size: "0.33L", image: withBasePath("/images/hero-slider/mockup-mint-lime.png") },
-      { name: "MintLime", size: "0.5L", image: withBasePath("/images/hero-slider/mockup-mint-lime.png") },
-      { name: "MintLime", size: "1L", image: withBasePath("/images/hero-slider/mockup-mint-lime.png") },
-      { name: "MintLime", size: "1.5L", image: withBasePath("/images/hero-slider/mockup-mint-lime.png") },
+      { name: "MintLime", size: "250ml", image: withBasePath("/images/hero-slider/mockup-mint-lime.png") },
     ],
     marquee: [
       { word: "Refreshing", color: "#175923", image: withBasePath("/images/hero-slider/mockup-mint-lime.png") },
@@ -198,11 +190,7 @@ export const PRODUCT_DETAILS: ProductDetailData[] = [
       { label: "Vitamin C", value: "30mg" },
     ],
     sizes: [
-      { name: "Natural Lime", size: "0.25L", image: withBasePath("/images/hero-slider/mockup-lime.png") },
-      { name: "Natural Lime", size: "0.33L", image: withBasePath("/images/hero-slider/mockup-lime.png") },
-      { name: "Natural Lime", size: "0.5L", image: withBasePath("/images/hero-slider/mockup-lime.png") },
-      { name: "Natural Lime", size: "1L", image: withBasePath("/images/hero-slider/mockup-lime.png") },
-      { name: "Natural Lime", size: "1.5L", image: withBasePath("/images/hero-slider/mockup-lime.png") },
+      { name: "Natural Lime", size: "250ml", image: withBasePath("/images/hero-slider/mockup-lime.png") },
     ],
     marquee: [
       { word: "Tangy", color: "#2C7A26", image: withBasePath("/images/hero-slider/mockup-lime.png") },
