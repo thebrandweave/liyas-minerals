@@ -79,6 +79,7 @@ export default function HeroSection() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const slideRefs = useRef<(HTMLDivElement | null)[]>([]);
   const wheelLockRef = useRef(false);
+  const lockTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const activeIndexRef = useRef(0);
 
   const goToSlide = useCallback((nextIdx: number) => {
@@ -265,39 +266,150 @@ export default function HeroSection() {
     };
   }, [activeIndex]);
 
-  // Smooth wheel slide-switching at the hero, releasing naturally into page scroll after slide 3
+  // Smooth wheel & mobile touch slide-switching at the hero, releasing naturally into page scroll after the last slide
   useEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
+
+    const triggerSlideStep = (direction: 1 | -1) => {
+      if (wheelLockRef.current) return;
+      const curr = activeIndexRef.current;
+      const next = curr + direction;
+      if (next < 0 || next >= HERO_SLIDES.length) return;
+
+      wheelLockRef.current = true;
+      goToSlide(next);
+      if (lockTimeoutRef.current) clearTimeout(lockTimeoutRef.current);
+      lockTimeoutRef.current = setTimeout(() => {
+        wheelLockRef.current = false;
+      }, 700);
+    };
 
     const handleWheel = (e: WheelEvent) => {
       if (window.scrollY > 6) return;
       const curr = activeIndexRef.current;
 
-      if (e.deltaY > 15 && curr < HERO_SLIDES.length - 1) {
+      // Prevent momentum scroll bleed while a slide transition is locked
+      if (wheelLockRef.current) {
         e.preventDefault();
         e.stopPropagation();
-        if (wheelLockRef.current) return;
-        wheelLockRef.current = true;
-        goToSlide(curr + 1);
-        setTimeout(() => {
-          wheelLockRef.current = false;
-        }, 700);
-      } else if (e.deltaY < -15 && curr > 0) {
+        return;
+      }
+
+      if (e.deltaY > 0 && curr < HERO_SLIDES.length - 1) {
         e.preventDefault();
         e.stopPropagation();
-        if (wheelLockRef.current) return;
-        wheelLockRef.current = true;
-        goToSlide(curr - 1);
-        setTimeout(() => {
-          wheelLockRef.current = false;
-        }, 700);
+        if (e.deltaY > 15) {
+          triggerSlideStep(1);
+        }
+      } else if (e.deltaY < 0 && curr > 0) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (e.deltaY < -15) {
+          triggerSlideStep(-1);
+        }
       }
     };
 
+    // Mobile vertical touch swipe lock: require stepping through all hero slides before scrolling down
+    let touchStartY: number | null = null;
+    let touchStartX: number | null = null;
+    let touchLastY: number | null = null;
+    let startedAtTop = false;
+    let touchHandled = false;
+
+    const handleTouchStart = (e: TouchEvent) => {
+      if (e.touches.length !== 1) return;
+      const target = e.target as HTMLElement | null;
+      if (target?.closest("button, a")) return;
+
+      touchStartY = e.touches[0].clientY;
+      touchStartX = e.touches[0].clientX;
+      touchLastY = touchStartY;
+      startedAtTop = window.scrollY <= 10;
+      touchHandled = false;
+    };
+
+    const handleTouchMove = (e: TouchEvent) => {
+      if (!startedAtTop || touchStartY === null || touchStartX === null || e.touches.length !== 1) {
+        return;
+      }
+
+      const currentY = e.touches[0].clientY;
+      const currentX = e.touches[0].clientX;
+      touchLastY = currentY;
+
+      const deltaY = touchStartY - currentY; // > 0 = swipe up (scroll down)
+      const deltaX = touchStartX - currentX;
+
+      // Ignore primarily horizontal gestures
+      if (Math.abs(deltaX) > Math.abs(deltaY) && Math.abs(deltaX) > 10) {
+        return;
+      }
+
+      const curr = activeIndexRef.current;
+
+      // Keep page locked during the same gesture after a slide switch or while transition lock is active
+      if (touchHandled || wheelLockRef.current) {
+        if (e.cancelable) e.preventDefault();
+        return;
+      }
+
+      if (deltaY > 0 && curr < HERO_SLIDES.length - 1) {
+        if (e.cancelable) e.preventDefault();
+        if (deltaY >= 30) {
+          touchHandled = true;
+          triggerSlideStep(1);
+        }
+      } else if (deltaY < 0 && curr > 0) {
+        if (e.cancelable) e.preventDefault();
+        if (deltaY <= -30) {
+          touchHandled = true;
+          triggerSlideStep(-1);
+        }
+      }
+    };
+
+    const handleTouchEnd = () => {
+      if (
+        startedAtTop &&
+        !touchHandled &&
+        !wheelLockRef.current &&
+        touchStartY !== null &&
+        touchLastY !== null
+      ) {
+        const deltaY = touchStartY - touchLastY;
+        const curr = activeIndexRef.current;
+        if (deltaY >= 24 && curr < HERO_SLIDES.length - 1) {
+          triggerSlideStep(1);
+        } else if (deltaY <= -24 && curr > 0) {
+          triggerSlideStep(-1);
+        }
+      }
+
+      touchStartY = null;
+      touchStartX = null;
+      touchLastY = null;
+      startedAtTop = false;
+      touchHandled = false;
+    };
+
     section.addEventListener("wheel", handleWheel, { passive: false });
+    section.addEventListener("touchstart", handleTouchStart, { passive: true });
+    section.addEventListener("touchmove", handleTouchMove, { passive: false });
+    section.addEventListener("touchend", handleTouchEnd, { passive: true });
+    section.addEventListener("touchcancel", handleTouchEnd, { passive: true });
+
     return () => {
       section.removeEventListener("wheel", handleWheel);
+      section.removeEventListener("touchstart", handleTouchStart);
+      section.removeEventListener("touchmove", handleTouchMove);
+      section.removeEventListener("touchend", handleTouchEnd);
+      section.removeEventListener("touchcancel", handleTouchEnd);
+      if (lockTimeoutRef.current) {
+        clearTimeout(lockTimeoutRef.current);
+        lockTimeoutRef.current = null;
+      }
     };
   }, [goToSlide]);
 
