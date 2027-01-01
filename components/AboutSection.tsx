@@ -39,7 +39,7 @@ export default function AboutSection() {
         </div>
 
         {/* Right 3-Bottle Fan-Out Composition */}
-        <div className="m-products--rotated e-reveal w-full lg:w-[calc(54%-60px)] z-[2] -mb-[70px]">
+        <div className="m-products--rotated e-reveal w-full lg:w-[calc(54%-120px)] z-[2] -mb-[70px]">
           <img
             src={withBasePath("/images/hero-slider/mockup-lime.png")}
             alt="Liyas Minerals Product"
